@@ -1,0 +1,71 @@
+
+
+  <div  class="mt-4 p-4 border rounded shadow-sm bg-light">
+    <h4 class="mb-3">New Form</h4>
+    <form  #formRef="ngForm" >
+      
+      <!-- <div class="mb-3">
+        <label for="userId" class="form-label">User ID:</label>
+        <input
+          type="text"
+          id="userId"
+          name="userId"
+          class="form-control"
+          [(ngModel)]="formData.userId"
+          required
+          placeholder="Enter User ID">
+      </div> -->
+
+      <div class="mb-3">
+        <label for="id" class="form-label">ID:</label>
+        <input
+          type="text"
+          id="id"
+          name="id"
+          class="form-control"
+          [(ngModel)]="formData.id"
+          required
+          placeholder="Enter ID">
+      </div>
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Title:</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-control"
+          [(ngModel)]="formData.title"
+          required
+          placeholder="Enter Title">
+      </div>
+
+      <div class="mb-3">
+        <label for="body" class="form-label">Body:</label>
+        <textarea
+          id="body"
+          name="body"
+          class="form-control"
+          rows="4"
+          [(ngModel)]="formData.body"
+          required
+          placeholder="Enter Body content">
+        </textarea>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="!formRef.form.valid"
+        (click)="updateFormData()" >
+        Submit
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary ms-2"
+        (click)="cancelForm()"> 
+
+        Cancel
+      </button>
+    </form>
+  </div>

@@ -1,0 +1,47 @@
+/* Cart Component Styles */
+
+.card {
+  border-radius: 10px;
+}
+
+.card-header {
+  border-bottom: 1px solid #e9ecef;
+  border-radius: 10px 10px 0 0 !important;
+}
+
+.btn-link {
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  text-decoration: none;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.input-group-sm .form-control {
+  padding: 0.25rem 0.5rem;
+}
+
+.input-group-sm .btn {
+  padding: 0.25rem 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .row.align-items-center {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .col-md-2, .col-md-5, .col-md-1 {
+    margin-bottom: 1rem;
+  }
+}

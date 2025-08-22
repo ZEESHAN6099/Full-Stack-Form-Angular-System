@@ -1,0 +1,40 @@
+<div class="container-fluid">
+
+  <div class="row">
+    <div class="col-12 text-center my-5">
+      <h1 class="display-3 fw-bold">Zeeshan Store</h1>
+      <p class="lead">Your one-stop destination for quality products</p>
+      <a [routerLink]="['/CART']" class="btn btn-outline-primary btn-lg mt-3">View Cart</a>
+    </div>
+  </div>
+
+ 
+<div class="p-5 text-center bg-image rounded-3" style="
+    background-image: url('images/876842.png');
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  ">
+  <div class="mask" style="background-color: rgba(0, 0, 0, 0.8); position: absolute; top: 0; left: 0; height: 100%; width: 100%;">
+    <div class="d-flex justify-content-center align-items-center h-100">
+      <div class="text-white">
+        <h1 class="mb-3 display-2 fw-bold">Welcome to Zeeshan Store</h1>
+        <h4 class="mb-3">Your one-stop destination for quality products</h4>
+        <p class="mb-4 lead">Discover amazing products at unbeatable prices</p>
+        <!-- <a class="btn btn-primary btn-lg px-4 py-2" [routerLink]="['/MYSTORE']" role="button">Explore Collection</a> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="row mt-5">
+    <div class="col-12 text-center mb-4">
+      <h2 class="fw-bold">Shop Our Categories</h2>
+      <p class="text-muted">Discover the best products in each category</p>
+    </div>
+  </div>
+  <div> <app-category></app-category></div>
+  
+</div>

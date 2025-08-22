@@ -1,0 +1,13 @@
+.is-invalid {
+  border-color: #dc3545;
+  
+}
+
+.is-valid {
+  border-color: #28a745;
+}
+
+.invalid-feedback {
+  font-size: 0.875em;
+  color: #dc3545;
+}

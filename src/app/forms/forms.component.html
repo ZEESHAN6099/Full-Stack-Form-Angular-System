@@ -1,0 +1,115 @@
+<form class="needs-validation" novalidate [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="col-md-4 mb-3">
+  <label for="Fname">First name</label>
+  <input type="text" 
+         class="form-control" 
+         id="Fname" 
+         placeholder="First name" 
+         required 
+         formControlName="Fname"
+        [ngClass]="{'is-invalid': FnameisInvalid, 'is-valid': form.controls.Fname.valid && form.controls.Fname.touched}">
+  <div class="invalid-feedback d-block" *ngIf="FnameisInvalid">
+    Please enter at least 3 characters for first name.
+  </div>
+</div>
+
+   <div class="col-md-4 mb-3">
+  <label for="Lname">Last name</label>
+  <input type="text" 
+         class="form-control" 
+         id="Lname" 
+         placeholder="Last name" 
+         required 
+         formControlName="Lname"
+         [ngClass]="{'is-invalid': LnameisInvalid, 'is-valid': form.controls.Lname.valid && form.controls.Lname.touched}">
+  <div class="invalid-feedback d-block" *ngIf="LnameisInvalid">
+    Please enter at least 3 characters for last name.
+  </div>
+</div>
+
+    <div class="col-md-4 mb-3">
+  <label for="username">Username</label>
+  <input type="email" 
+         class="form-control" 
+         id="username" 
+         placeholder="Username" 
+         required 
+         formControlName="username"
+         [ngClass]="{'is-invalid': usernameisInvalid, 'is-valid': form.controls.username.valid && form.controls.username.touched }">
+  <div class="invalid-feedback d-block" *ngIf="usernameisInvalid">
+    Please enter a valid email address.
+  </div>
+</div>
+
+  <div class="col-md-6 mb-3">
+  <label for="city">City</label>
+  <input type="text" 
+         class="form-control" 
+         id="city" 
+         placeholder="City" 
+         required 
+         formControlName="city"
+         [ngClass]="{'is-invalid': cityisInvalid, 'is-valid': form.controls.city.valid && form.controls.city.touched}">
+  <div class="invalid-feedback d-block" *ngIf="cityisInvalid">
+    Please entercity min 3 characters.
+  </div>
+</div>
+
+    <div class="col-md-3 mb-3">
+  <label for="state">State</label>
+  <input type="text" 
+         class="form-control" 
+         id="state" 
+         placeholder="State" 
+         required 
+         formControlName="state"
+         [ngClass]="{'is-invalid': stateisInvalid, 'is-valid': form.controls.state.valid && form.controls.state.touched }">
+  <div class="invalid-feedback d-block" *ngIf="stateisInvalid">
+    Please enter state (min 3 characters).
+  </div>
+</div>
+
+   <div class="col-md-3 mb-3">
+  <label for="Zip">Zip</label>
+  <input type="text" 
+         class="form-control" 
+         id="Zip" 
+         placeholder="Zip" 
+         required 
+         formControlName="zip"
+         [ngClass]="{'is-invalid': zipisInvalid, 'is-valid': form.controls.zip.valid && (form.controls.zip.touched || form.controls.zip.dirty)}">
+  <div class="invalid-feedback d-block" *ngIf="zipisInvalid">
+    Please enter a valid zip  3 characters.
+  </div>
+</div>
+<hr />
+
+
+
+<hr>
+  <div class="d-flex justify-content-center">
+  <button class="btn btn-primary" type="submit" >Submit form</button>
+  </div>
+</form> 
+
+<div class="dropdown d-flex justify-content-center mt-3" >
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    Dropdown button
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+    <a class="dropdown-item" routerLink="/TODOLIST" routerLinkActive="router-link-active">to do list</a>
+    <a class="dropdown-item" routerLink="" routerLinkActive="router-link-active">FORM</a>
+    <a class="dropdown-item" href="#">LOGIN PAGE</a>
+    <a class="dropdown-item" routerLink="/MYSTORE" routerLinkActive="router-link-active">MY STORE</a>
+    <a class="dropdown-item" routerLink="/ADMIN" routerLinkActive="router-link-active">ADMIN</a>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+

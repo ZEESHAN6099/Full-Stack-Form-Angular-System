@@ -1,0 +1,86 @@
+<div class="container-fluid">
+
+  <div class="row">
+    <div class="col-12 text-center my-5">
+      <h1 class="display-3 fw-bold">Welcome ADMIN</h1>
+      <p class="lead">Change things if you want</p>
+    </div>
+  </div>
+
+    <form  (ngSubmit)="onSubmit()">
+
+
+        
+        
+<div>
+    <div class="form-group">
+    <label for="exampleFormControlInput1" style="display: flex;justify-content: center;">Add a new Category</label>
+    <input type="text" 
+                class="form-control form-control-lg" 
+                id="productCategory"
+                name="productCategory"
+                placeholder="Enter your Product Category"
+                required
+                [(ngModel)]="newData.productCategory">
+  </div>
+  <div class="form-group">
+    <label for="exampleFormControlInput1" style="display: flex;justify-content: center;">item name</label>
+
+    <input type="text"
+                class="form-control form-control-lg"
+                id="productName"
+                name="productName"
+                placeholder="Enter your Product Name"
+                required
+                [(ngModel)]="newData.productName"
+                (input)="clearError()">
+  </div>
+  <div class="form-group">
+    <label for="exampleFormControlInput1" style="display: flex;justify-content: center;">item price</label> 
+    <input type="number" 
+                class="form-control form-control-lg" 
+                id="productPrice"
+                name="productPrice"
+                placeholder="Enter your Product Price"
+                required
+                [(ngModel)]="newData.productPrice"
+                (input)="clearError()">
+  </div>
+  <div class="form-group">
+    <label for="exampleFormControlInput1" style="display: flex;justify-content: center;">item descrription</label>
+    <input type="text"
+                class="form-control form-control-lg"
+                id="productDescription"
+                name="productDescription"
+                placeholder="Enter your Product Description"
+                required
+                [(ngModel)]="newData.productDescription"
+                (input)="clearError()">
+  </div>
+  <div class="form-group">
+    <label for="exampleFormControlInput1" style="display: flex;justify-content: center;">item image</label>
+
+    <input type="text"
+                class="form-control form-control-lg"
+                id="productImage"
+                name="productImage"
+                placeholder="Enter your Product Image"
+                required
+                [(ngModel)]="newData.productImage"
+                (input)="clearError()">
+  </div>
+   <button
+                type="submit"
+                class="btn btn-success btn-lg">
+      Add Product
+    </button>
+</div>
+
+
+
+
+</form>
+
+    
+
+

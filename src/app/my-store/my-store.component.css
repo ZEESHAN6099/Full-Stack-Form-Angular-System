@@ -1,0 +1,80 @@
+/* Hero section styling */
+.hero-image-container {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.hero-image {
+  max-height: 400px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+  transform: scale(1.02);
+}
+
+/* Category cards styling */
+.category-card {
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.category-image {
+  height: 200px;
+  object-fit: cover;
+}
+
+.shop-btn {
+  background-color: #0d6efd;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.shop-btn:hover {
+  background-color: #0b5ed7;
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-image {
+    max-height: 250px;
+  }
+  
+  .category-image {
+    height: 150px;
+  }
+}
+
+/* Typography enhancements */
+h1.display-3 {
+  color: #212529;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  color: #212529;
+}
+
+/* Card body spacing */
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-text {
+  color: #6c757d;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}

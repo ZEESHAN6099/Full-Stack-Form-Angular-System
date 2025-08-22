@@ -1,0 +1,139 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="row w-100 justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-5">
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <h2 class="card-title mb-3">
+              <i class="bi bi-person-plus me-2"></i>
+              Create Account
+            </h2>
+            <p class="text-muted">
+              Join us today
+            </p>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="alert alert-danger mb-3" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ errorMessage }}
+          </div>
+
+          <!-- Signup Form -->
+          <form (ngSubmit)="onSubmit()" #signupForm="ngForm">
+            <!-- Full Name Field -->
+            <div class="mb-3">
+              <label for="signupFullName" class="form-label">
+                <i class="bi bi-person me-1"></i>
+                Full Name
+              </label>
+              <input 
+                type="text" 
+                class="form-control form-control-lg" 
+                id="signupFullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+                [(ngModel)]="signupObj.fullName"
+                (input)="clearError()">
+            </div>
+
+            <!-- Email Field -->
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label">
+                <i class="bi bi-envelope me-1"></i>
+                Email Address
+              </label>
+              <input 
+                type="email" 
+                class="form-control form-control-lg" 
+                id="signupEmail"
+                name="email"
+                placeholder="Enter your email"
+                required
+                [(ngModel)]="signupObj.email"
+                (input)="clearError()">
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label">
+                <i class="bi bi-lock me-1"></i>
+                Password
+              </label>
+              <input 
+                type="password" 
+                class="form-control form-control-lg" 
+                id="signupPassword"
+                name="password"
+                placeholder="Create a password"
+                required
+                [(ngModel)]="signupObj.password"
+                (input)="clearError()">
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">
+                <i class="bi bi-lock-fill me-1"></i>
+                Confirm Password
+              </label>
+              <input 
+                type="password" 
+                class="form-control form-control-lg" 
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                required
+                [(ngModel)]="signupObj.confirmPassword"
+                (input)="clearError()">
+            </div>
+
+            <!-- Password Mismatch Error -->
+            <div *ngIf="passwordMismatch" class="alert alert-warning mb-3" role="alert">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              Passwords do not match
+            </div>
+
+            <!-- Terms and Conditions Checkbox -->
+            <div class="mb-4">
+              <div class="form-check">
+                <input 
+                  class="form-check-input" 
+                  type="checkbox" 
+                  id="signupTerms"
+                  name="acceptTerms"
+                  required
+                  [(ngModel)]="acceptTerms">
+                <label class="form-check-label" for="signupTerms">
+                  I accept the <a href="#" class="text-decoration-none">Terms and Conditions</a>
+                </label>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button 
+                type="submit" 
+                class="btn btn-success btn-lg"
+                [disabled]="!signupForm.form.valid || passwordMismatch || isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                <i *ngIf="!isLoading" class="bi bi-person-plus me-2"></i>
+                {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+              </button>
+            </div>
+
+            <!-- Back to Login Link -->
+            <div class="text-center mt-3">
+              <button type="button" class="btn btn-link text-decoration-none" (click)="goBackToLogin()">
+                <i class="bi bi-arrow-left me-1"></i>
+                Back to Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

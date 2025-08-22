@@ -1,0 +1,127 @@
+<div class="dropdown d-flex justify-content-center mt-3" >
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+    Dropdown button
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+    <a class="dropdown-item" routerLink="/TODOLIST" routerLinkActive="router-link-active">to do list</a>
+    <a class="dropdown-item" routerLink="/FORMS" routerLinkActive="router-link-active">FORM</a>
+    <a class="dropdown-item" href="#">Something else here</a>
+  </div>
+</div>
+
+<div class="row">
+<button type="button" class="btn btn-primary col-12 " data-toggle="modal" data-target="#customModal" (click)="openNewModal() " style="margin: 5px;" >
+  Launch form modal
+</button>
+<button type="button" class="btn btn-success col-12" (click)="showChildForm()">
+  Show Child Form
+</button>
+<div *ngIf="isEdit" class="w-100"><app-child-form [data]="toDOList.post" (formSubmitted)="formClose($event)"  (updateSuccess)="onUpdateSuccess($event)" ></app-child-form></div>
+
+
+
+
+<div class="modal" id="customModal"  tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{!isEdit ? 'Create Modal': 'Edit Modal'}}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="needs-validation" novalidate [formGroup]="form" (ngSubmit)="isEdit ? updateFormData() : onSubmit()">
+          <div class="row">
+            <!-- <div class="col-6 mb-3">
+              <label for="Fname">User ID</label>
+              <input type="text"
+                     class="form-control"
+                     id="userId"
+                     placeholder="User Id"
+                     required
+                     formControlName="userid"
+                     [ngClass]="{'is-invalid': '', 'is-valid': form.controls.userid.valid && form.controls.userid.touched}">
+              <div class="invalid-feedback d-block" *ngIf="useridisInvalid">
+                Please enter valid userid.
+              </div>
+            </div> -->
+
+            <div class="col-6 mb-3" style="margin:auto;">
+              <label for="Lname">Id</label>
+              <input type="text"
+                     class="form-control"
+                     id="id"
+                     placeholder="id"
+                     required
+                     formControlName="id"
+                     [ngClass]="{'is-invalid': '', 'is-valid': form.controls.id.valid && form.controls.id.touched}">
+              <div class="invalid-feedback d-block" *ngIf="idisInvalid">
+                Please enter valid id.
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="username">title</label>
+              <input type="email"
+                     class="form-control"
+                     id="title"
+                     placeholder="Title"
+                     required
+                     formControlName="title"
+                     [ngClass]="{'is-invalid': '', 'is-valid': form.controls.title.valid && form.controls.title.touched }">
+              <div class="invalid-feedback d-block" *ngIf="titleisInvalid">
+                Please enter a valid Title of 6 characters.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="body">body</label>
+              <input type="text"
+                     class="form-control"
+                     id="body"
+                     placeholder="body"
+                     required
+                     formControlName="body"
+                     [ngClass]="{'is-invalid': '', 'is-valid': form.controls.body.valid && form.controls.body.touched}">
+              <div class="invalid-feedback d-block" *ngIf="bodyisInvalid">
+                Please entercity min 10 characters for body.
+              </div>
+            </div>
+          </div>
+          <hr />
+
+          <hr>
+          <div class="d-flex justify-content-center">
+            <button class="btn btn-primary" type="submit">{{!isEdit ? 'Submit form': 'Update Form'}}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<table class="table" #items>
+  <thead >
+    <tr>
+      <th *ngFor="let header of headers" scope="col">{{header}}</th>
+    </tr>
+  </thead>
+  <tbody >
+    <tr *ngFor="let item of toDOList.posts" >
+      <td>{{item.userid}}</td>
+      <td>{{item.id}}</td>
+      <td>{{item.title}}</td>
+      <td>{{item.body}}</td>
+      <td class="d-flex">
+<button type="button" class="btn btn-primary" data-toggle="modal"  (click)="editToDOList(item)"  >
+ Edit
+</button>
+  <button class="btn btn-danger" (click)="deletePost(item.id)">Delete</button></td>
+    </tr>
+    
+  </tbody>
+</table>
+
+
